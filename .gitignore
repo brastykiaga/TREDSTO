@@ -41,3 +41,6 @@ build.log
 
 # Deployment scratch
 .deploy/
+
+# Editor-renamed env backups
+.env*.txt
