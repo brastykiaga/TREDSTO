@@ -38,3 +38,6 @@ next-env.d.ts
 # Service logs
 logs/
 build.log
+
+# Deployment scratch
+.deploy/
