@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TREDSTO">
+  <rect width="512" height="512" rx="96" fill="#0b0f14"/>
+  <path d="M96 336 L192 208 L272 288 L416 128" fill="none" stroke="#34d399" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="416" cy="128" r="28" fill="#34d399"/>
+</svg>

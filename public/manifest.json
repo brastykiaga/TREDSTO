@@ -1,0 +1,19 @@
+{
+  "name": "TREDSTO — Trading Operations Center",
+  "short_name": "TREDSTO",
+  "description": "Know your bots. Know your money.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

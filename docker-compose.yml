@@ -1,0 +1,26 @@
+services:
+  tredsto:
+    build: .
+    container_name: tredsto
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      FREQTRADE_BOTS: ${FREQTRADE_BOTS:-}
+      FREQTRADE_URL: ${FREQTRADE_URL:-http://freqtrade:8080}
+      FREQTRADE_BOT_ID: ${FREQTRADE_BOT_ID:-default}
+      FREQTRADE_BOT_NAME: ${FREQTRADE_BOT_NAME:-Freqtrade}
+      FREQTRADE_USERNAME: ${FREQTRADE_USERNAME:-}
+      FREQTRADE_PASSWORD: ${FREQTRADE_PASSWORD:-}
+      FREQTRADE_STAKE_CURRENCY: ${FREQTRADE_STAKE_CURRENCY:-USDT}
+      FREQTRADE_DB_PATH: ${FREQTRADE_DB_PATH:-/freqtrade/user_data/tradesv3.sqlite}
+    volumes:
+      # Read-only access to Freqtrade's user_data (SQLite trade DB).
+      - ${FREQTRADE_USER_DATA:-./freqtrade/user_data}:/freqtrade/user_data:ro
+    networks:
+      - freqtrade
+
+networks:
+  freqtrade:
+    external: true
+    name: ${FREQTRADE_NETWORK:-freqtrade_default}
