@@ -1,0 +1,1 @@
+Do not expand scope. Follow ADRs. Keep implementation simple.

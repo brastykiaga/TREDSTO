@@ -1,0 +1,1 @@
+IN: Morning Briefing, Bot Cards, Health Engine, SQLite+REST integration. OUT: Auth, Postgres, notifications, advanced dashboards.

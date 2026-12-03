@@ -1,0 +1,1 @@
+Entities: BotConfig, Portfolio, BotSummary, BotHealthState, Insight.

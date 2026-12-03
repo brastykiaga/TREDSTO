@@ -1,0 +1,1 @@
+TREDSTO is a read-only trading operations center for supervising multiple Freqtrade bots.

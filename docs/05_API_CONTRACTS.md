@@ -1,0 +1,1 @@
+GET /api/dashboard, GET /api/bots, GET /api/bots/[id], GET /api/insights, GET /api/health

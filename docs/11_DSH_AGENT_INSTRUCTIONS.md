@@ -1,0 +1,1 @@
+Read all docs before coding. ADRs are source of truth. Execute backlog sequentially.

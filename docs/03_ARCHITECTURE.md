@@ -1,0 +1,1 @@
+Next.js + TypeScript + Tailwind + Shadcn + PWA. Data sources: Freqtrade SQLite and REST API. Docker deployment.
