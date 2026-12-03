@@ -20,17 +20,17 @@ export function BotCard({ bot }: { bot: BotSummary }) {
         <p className="mt-3 line-clamp-2 text-xs text-slate-400">{bot.health.reason}</p>
 
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <p className="text-[10px] uppercase tracking-wide text-slate-500">Open</p>
             <p className="text-sm font-semibold text-slate-200">{bot.openTrades}</p>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <p className="text-[10px] uppercase tracking-wide text-slate-500">Total</p>
             <p className="text-sm font-semibold text-slate-200">
               {formatMoney(bot.profitAllAbs, bot.stakeCurrency)}
             </p>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <p className="text-[10px] uppercase tracking-wide text-slate-500">Today</p>
             <p className="text-sm font-semibold text-slate-200">
               {formatMoney(bot.dailyProfitAbs, bot.stakeCurrency)}

@@ -44,19 +44,19 @@ export default async function BotDetailPage({ params }: { params: { id: string }
         <p className="text-xs font-medium uppercase tracking-widest text-slate-500">Operational status</p>
         <p className="mt-1 text-sm text-slate-200">{bot.health.reason}</p>
         <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <dt className="text-slate-500">API reachable</dt>
             <dd className="mt-0.5 font-medium text-slate-200">{bot.health.reachable ? 'Yes' : 'No'}</dd>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <dt className="text-slate-500">Bot running</dt>
             <dd className="mt-0.5 font-medium text-slate-200">{bot.health.running ? 'Yes' : 'No'}</dd>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <dt className="text-slate-500">Heartbeat age</dt>
             <dd className="mt-0.5 font-medium text-slate-200">{heartbeatLabel(bot.health.heartbeatAgeMs)}</dd>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <dt className="text-slate-500">Consecutive failures</dt>
             <dd className="mt-0.5 font-medium text-slate-200">{bot.health.consecutiveFailures}</dd>
           </div>
@@ -66,27 +66,27 @@ export default async function BotDetailPage({ params }: { params: { id: string }
       <Card className="mt-3">
         <p className="text-xs font-medium uppercase tracking-widest text-slate-500">Financials</p>
         <dl className="mt-2 grid grid-cols-2 gap-2 text-sm">
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <dt className="text-xs text-slate-500">Total P&amp;L</dt>
             <dd className="mt-0.5 font-semibold">{formatMoney(bot.profitAllAbs, bot.stakeCurrency)}</dd>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <dt className="text-xs text-slate-500">Total %</dt>
             <dd className="mt-0.5 font-semibold">{formatPercent(bot.profitAllPct)}</dd>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <dt className="text-xs text-slate-500">Today</dt>
             <dd className="mt-0.5 font-semibold">{formatMoney(bot.dailyProfitAbs, bot.stakeCurrency)}</dd>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <dt className="text-xs text-slate-500">Open trades</dt>
             <dd className="mt-0.5 font-semibold">{bot.openTrades}</dd>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <dt className="text-xs text-slate-500">Balance</dt>
             <dd className="mt-0.5 font-semibold">{formatMoney(bot.balanceTotal, bot.stakeCurrency)}</dd>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
+          <div className="rounded-lg bg-panelAlt p-2">
             <dt className="text-xs text-slate-500">Mode</dt>
             <dd className="mt-0.5 font-semibold">
               {bot.dryRun === null ? '—' : bot.dryRun ? 'Dry run' : 'Live'}

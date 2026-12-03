@@ -1,4 +1,4 @@
-﻿import type { Config } from 'tailwindcss';
+import type { Config } from 'tailwindcss';
 
 const config: Config = {
   content: [
@@ -9,9 +9,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        surface: '#0b0f14',
-        panel: '#121821',
-        edge: '#1f2937',
+        surface: '#1a1a1a',
+        panel: '#232323',
+        panelAlt: '#282828',
+        edge: '#333333',
       },
     },
   },

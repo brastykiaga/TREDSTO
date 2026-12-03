@@ -27,7 +27,7 @@ export default function LoginPage({ searchParams }: { searchParams: { error?: st
             name="username"
             autoComplete="username"
             required
-            className="mt-1 w-full rounded-lg border border-edge bg-black/30 px-3 py-2 text-sm text-slate-100 outline-none focus:border-slate-500"
+            className="mt-1 w-full rounded-lg border border-edge bg-surface px-3 py-2 text-sm text-slate-100 outline-none focus:border-slate-500"
           />
         </label>
         <label className="block text-xs font-medium uppercase tracking-wide text-slate-400">
@@ -37,7 +37,7 @@ export default function LoginPage({ searchParams }: { searchParams: { error?: st
             type="password"
             autoComplete="current-password"
             required
-            className="mt-1 w-full rounded-lg border border-edge bg-black/30 px-3 py-2 text-sm text-slate-100 outline-none focus:border-slate-500"
+            className="mt-1 w-full rounded-lg border border-edge bg-surface px-3 py-2 text-sm text-slate-100 outline-none focus:border-slate-500"
           />
         </label>
 

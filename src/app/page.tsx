@@ -94,8 +94,8 @@ export default async function DashboardPage() {
           <div className="rounded-xl border border-edge bg-panel p-4 text-sm text-slate-400">
             <p className="font-medium text-slate-200">No bots configured</p>
             <p className="mt-1">
-              Set <code className="rounded bg-black/40 px-1">FREQTRADE_BOTS</code> (JSON array) or the
-              single-bot <code className="rounded bg-black/40 px-1">FREQTRADE_URL</code> variables, then restart
+              Set <code className="rounded bg-panelAlt px-1">FREQTRADE_BOTS</code> (JSON array) or the
+              single-bot <code className="rounded bg-panelAlt px-1">FREQTRADE_URL</code> variables, then restart
               TREDSTO.
             </p>
           </div>
