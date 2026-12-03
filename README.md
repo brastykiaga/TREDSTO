@@ -49,7 +49,40 @@ FREQTRADE_STAKE_CURRENCY=USDT
 
 `dbPath` is optional. Without it daily P&L shows as `—`; health is unaffected.
 
-### Docker
+## Access control
+
+TREDSTO is single-operator, not multi-user. Set a shared credential to enable the login gate:
+
+```bash
+TREDSTO_AUTH_USER=operator
+TREDSTO_AUTH_PASSWORD=<strong password>
+TREDSTO_AUTH_SECRET=<random hex>   # optional; derived from the password when omitted
+```
+
+- Unauthenticated page requests redirect to `/login`; API requests return `401`.
+- Sessions are HMAC-signed, `HttpOnly`, `SameSite=Lax` cookies valid for 7 days.
+- Sign out via the link in the header (`/api/logout`).
+- Login attempts are throttled to 5 per 5 minutes per client address.
+- Leaving `TREDSTO_AUTH_PASSWORD` empty disables the gate (default).
+
+Basic auth is **not** used, and credentials are never baked into the client bundle — the check runs in Node route handlers and server components.
+
+## Run as a Windows service (boot persistence)
+
+`scripts/start-tredsto.ps1` loads `.env.local`, starts the standalone server on `0.0.0.0:3100`, and restarts it if it exits. Register it once in an elevated shell:
+
+```powershell
+$action  = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "H:\_MyProjects\TREDSTO\scripts\start-tredsto.ps1"'
+$trigger = New-ScheduledTaskTrigger -AtStartup
+$principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
+Register-ScheduledTask -TaskName 'TREDSTO' -Action $action -Trigger $trigger -Principal $principal -Force
+```
+
+Logs go to `logs/tredsto.log` (rotated at 5 MB).
+
+**Deploying a new build:** stop the task first (`Stop-ScheduledTask -TaskName TREDSTO`) — the running server locks `.next` and blocks `next build` — then rebuild, copy `.next/static` and `public` into `.next/standalone`, and start the task again.
+
+## Docker
 
 TREDSTO joins the existing Freqtrade compose network and mounts `user_data` read-only:
 
@@ -113,4 +146,4 @@ src/
 
 ## Out of scope (by design)
 
-No auth, no PostgreSQL/Redis, no background collectors, no notifications, no AI recommendations, no extra dashboards.
+No multi-user auth or OAuth (a single operator login is supported), no PostgreSQL/Redis, no background collectors, no notifications, no AI recommendations, no extra dashboards.

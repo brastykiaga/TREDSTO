@@ -1,9 +1,11 @@
+import { redirect } from 'next/navigation';
 import { AutoRefresh } from '@/components/auto-refresh';
 import { BotCard } from '@/components/bot-card';
 import { Freshness } from '@/components/freshness';
 import { InsightsPanel } from '@/components/insights-panel';
 import { PortfolioCard } from '@/components/portfolio-card';
 import type { HealthStatus } from '@/domain/types';
+import { isAuthenticated } from '@/lib/session';
 import { loadDashboard } from '@/lib/service';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +19,8 @@ const countTone: Record<HealthStatus, string> = {
 };
 
 export default async function DashboardPage() {
+  if (!isAuthenticated()) redirect('/login');
+
   let data: Awaited<ReturnType<typeof loadDashboard>> | null = null;
   let error: string | null = null;
 
@@ -52,7 +56,12 @@ export default async function DashboardPage() {
           <h1 className="text-xl font-bold tracking-tight">TREDSTO</h1>
           <p className="text-xs text-slate-500">Know your bots. Know your money.</p>
         </div>
-        <Freshness fetchedAt={data.fetchedAt} />
+        <div className="flex flex-col items-end gap-1">
+          <Freshness fetchedAt={data.fetchedAt} />
+          <a href="/api/logout" className="text-[11px] text-slate-500 hover:text-slate-300">
+            Sign out
+          </a>
+        </div>
       </header>
 
       <PortfolioCard portfolio={data.portfolio} />

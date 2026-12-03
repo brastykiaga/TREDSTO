@@ -34,3 +34,7 @@ coverage
 next-env.d.ts
 # Local npm cache
 .npm-cache
+
+# Service logs
+logs/
+build.log

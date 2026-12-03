@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { Freshness } from '@/components/freshness';
 import { StatusPill } from '@/components/status-pill';
 import { Card } from '@/components/ui/card';
+import { isAuthenticated } from '@/lib/session';
 import { loadBotById } from '@/lib/service';
 import { formatMoney, formatPercent } from '@/lib/utils';
 
@@ -17,6 +18,8 @@ function heartbeatLabel(ageMs: number | null): string {
 }
 
 export default async function BotDetailPage({ params }: { params: { id: string } }) {
+  if (!isAuthenticated()) redirect('/login');
+
   const bot = await loadBotById(params.id);
   if (!bot) notFound();
 
