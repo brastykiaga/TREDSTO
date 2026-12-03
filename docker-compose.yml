@@ -1,6 +1,8 @@
 services:
   tredsto:
-    build: .
+    image: ghcr.io/brastykiaga/tredsto:${TREDSTO_TAG:-latest}
+    build:
+      context: .
     container_name: tredsto
     restart: unless-stopped
     ports:
