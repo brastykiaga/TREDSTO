@@ -15,6 +15,10 @@ services:
       FREQTRADE_PASSWORD: ${FREQTRADE_PASSWORD:-}
       FREQTRADE_STAKE_CURRENCY: ${FREQTRADE_STAKE_CURRENCY:-USDT}
       FREQTRADE_DB_PATH: ${FREQTRADE_DB_PATH:-/freqtrade/user_data/tradesv3.sqlite}
+      TREDSTO_AUTH_USER: ${TREDSTO_AUTH_USER:-}
+      TREDSTO_AUTH_PASSWORD: ${TREDSTO_AUTH_PASSWORD:-}
+      TREDSTO_AUTH_SECRET: ${TREDSTO_AUTH_SECRET:-}
+      TREDSTO_BIND: ${TREDSTO_BIND:-0.0.0.0}
     volumes:
       # Read-only access to Freqtrade's user_data (SQLite trade DB).
       - ${FREQTRADE_USER_DATA:-./freqtrade/user_data}:/freqtrade/user_data:ro
