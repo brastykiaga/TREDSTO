@@ -1,9 +1,9 @@
-﻿import { HealthEngine } from '@/domain/health-engine';
+import { HealthEngine } from '@/domain/health-engine';
 import { buildInsights } from '@/domain/insights';
 import { buildPortfolio } from '@/domain/portfolio';
 import type { BotConfig, BotSummary, DashboardData } from '@/domain/types';
 import { defaultCurrency, getBotConfigs } from './bots';
-import { freqtrade, FreqtradeError } from './freqtrade';
+import { freqtrade, FreqtradeAuthError, FreqtradeError } from './freqtrade';
 import { getDailyProfitAbs } from './sqlite';
 
 /**
@@ -42,8 +42,8 @@ async function loadBot(bot: BotConfig, now: number): Promise<BotSummary> {
       botName: null,
       stakeCurrency: defaultCurrency(),
       openTrades: 0,
-      profitAllAbs: 0,
-      profitAllPct: 0,
+      profitAllAbs: null,
+      profitAllPct: null,
       dailyProfitAbs: null,
       balanceTotal: null,
       dryRun: null,
@@ -80,10 +80,18 @@ async function loadBot(bot: BotConfig, now: number): Promise<BotSummary> {
 
   const running = config?.state ? config.state === 'running' : true;
 
+  const authenticationFailed = [
+    configResult,
+    statusResult,
+    balanceResult,
+    profitResult,
+  ].some((result) => result.status === 'rejected' && result.reason instanceof FreqtradeAuthError);
+
   const health = healthEngine.evaluate(bot.id, {
     reachable: true,
-    running,
+    running: authenticationFailed ? false : running,
     lastProcessTs,
+    authenticationFailed,
     now,
   });
 
@@ -94,8 +102,8 @@ async function loadBot(bot: BotConfig, now: number): Promise<BotSummary> {
     botName: config?.bot_name ?? null,
     stakeCurrency: config?.stake_currency ?? defaultCurrency(),
     openTrades: Array.isArray(trades) ? trades.length : 0,
-    profitAllAbs: profit?.profit_all_coin ?? 0,
-    profitAllPct: profit?.profit_all_percent ?? 0,
+    profitAllAbs: profit?.profit_all_coin ?? null,
+    profitAllPct: profit?.profit_all_percent ?? null,
     dailyProfitAbs: getDailyProfitAbs(bot.dbPath, now),
     balanceTotal: typeof balance?.total === 'number' ? balance.total : null,
     dryRun: config?.dry_run ?? null,

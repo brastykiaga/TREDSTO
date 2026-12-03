@@ -1,4 +1,4 @@
-﻿import type { BotConfig } from '@/domain/types';
+import type { BotConfig } from '@/domain/types';
 
 export class FreqtradeError extends Error {
   constructor(
@@ -7,6 +7,17 @@ export class FreqtradeError extends Error {
   ) {
     super(message);
     this.name = 'FreqtradeError';
+  }
+}
+
+/** The API is reachable but rejected the configured credentials. */
+export class FreqtradeAuthError extends FreqtradeError {
+  constructor(
+    message: string,
+    status: number,
+  ) {
+    super(message, status);
+    this.name = 'FreqtradeAuthError';
   }
 }
 
@@ -33,6 +44,12 @@ async function get<T>(bot: BotConfig, path: string, timeoutMs = DEFAULT_TIMEOUT_
   }
 
   if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+      throw new FreqtradeAuthError(
+        `Request to ${path} was rejected (HTTP ${response.status}) — check the API username/password`,
+        response.status,
+      );
+    }
     throw new FreqtradeError(`Request to ${path} returned HTTP ${response.status}`, response.status);
   }
 

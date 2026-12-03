@@ -85,6 +85,18 @@ describe('buildPortfolio', () => {
     expect(portfolio.botCount).toBe(2);
   });
 
+  it('is UNKNOWN when profit could not be read, never zero', () => {
+    const portfolio = buildPortfolio({
+      bots: [bot({ profitAllAbs: null, profitAllPct: null })],
+      currency: 'USDT',
+      now: NOW,
+    });
+
+    expect(portfolio.totalProfitAbs).toBeNull();
+    expect(portfolio.totalProfitPct).toBeNull();
+    expect(portfolio.financialStatus).toBe('UNKNOWN');
+  });
+
   it('counts operational states independently of financial status', () => {
     const portfolio = buildPortfolio({
       bots: [

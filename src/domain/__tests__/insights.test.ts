@@ -87,4 +87,24 @@ describe('buildInsights', () => {
 
     expect(insights.some((insight) => insight.id === 'no-bots')).toBe(true);
   });
+
+  it('points at API credentials when authentication failed', () => {
+    const insights = buildInsights({
+      bots: [
+        bot({
+          health: {
+            ...bot().health,
+            status: 'critical',
+            reachable: true,
+            running: false,
+            reason: 'Authentication failed — check the Freqtrade API credentials',
+          },
+        }),
+      ],
+      portfolio: portfolio({ criticalCount: 1, healthyCount: 0 }),
+    });
+
+    const critical = insights.find((insight) => insight.severity === 'critical');
+    expect(critical?.action).toMatch(/api_server\.username/i);
+  });
 });

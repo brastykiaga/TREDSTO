@@ -1,4 +1,4 @@
-﻿import type { BotHealth, HealthStatus } from './types';
+import type { BotHealth, HealthStatus } from './types';
 
 /** ADR-0005: a reachable, running bot may have no heartbeat for 30s after first sight. */
 export const STARTUP_GRACE_MS = 30_000;
@@ -11,6 +11,12 @@ export interface HealthObservation {
   running: boolean;
   /** Freqtrade `last_process_ts` in Unix seconds, or null before the first loop. */
   lastProcessTs: number | null;
+  /**
+   * The API answered but rejected our credentials (HTTP 401/403). Operational
+   * state is unknowable, so this is reported as a configuration error rather
+   * than being mistaken for a stalled processing loop.
+   */
+  authenticationFailed?: boolean;
   /** Injectable clock for deterministic tests. */
   now?: number;
 }
@@ -48,6 +54,16 @@ export class HealthEngine {
     }
 
     this.consecutiveFailures.set(botId, 0);
+
+    if (observation.authenticationFailed) {
+      return this.build(
+        'critical',
+        observation,
+        null,
+        'Authentication failed — check the Freqtrade API credentials',
+        0,
+      );
+    }
 
     if (!observation.running) {
       return this.build('critical', observation, null, 'Bot is stopped', 0);

@@ -1,4 +1,4 @@
-﻿import type { BotSummary, Insight, Portfolio } from './types';
+import type { BotSummary, Insight, Portfolio } from './types';
 
 interface InsightInput {
   bots: BotSummary[];
@@ -36,9 +36,11 @@ export function buildInsights({ bots, portfolio, stale = false }: InsightInput):
           title: `${bot.name} is critical`,
           detail: bot.health.reason,
           botId: bot.id,
-          action: bot.health.reachable
-            ? 'Check the bot process and its logs.'
-            : 'Verify the container is running and the API URL is reachable.',
+          action: bot.health.reason.startsWith('Authentication failed')
+            ? 'Verify api_server.username and api_server.password in the Freqtrade config.'
+            : bot.health.reachable
+              ? 'Check the bot process and its logs.'
+              : 'Verify the container is running and the API URL is reachable.',
         });
         break;
       case 'degraded':

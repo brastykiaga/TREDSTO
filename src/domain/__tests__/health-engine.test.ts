@@ -108,4 +108,19 @@ describe('HealthEngine (ADR-0003 / ADR-0004 / ADR-0005)', () => {
     expect(health.status).toBe('healthy');
     expect(health.reason).toMatch(/processing/i);
   });
+
+  it('reports an authentication failure instead of a false startup grace', () => {
+    const health = engine.evaluate(
+      'bot',
+      observation({
+        lastProcessTs: null,
+        authenticationFailed: true,
+        running: false,
+      }),
+    );
+
+    expect(health.status).toBe('critical');
+    expect(health.reason).toMatch(/authentication failed/i);
+    expect(health.consecutiveFailures).toBe(0);
+  });
 });

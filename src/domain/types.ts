@@ -1,4 +1,4 @@
-﻿export type HealthStatus = 'starting' | 'healthy' | 'degraded' | 'critical';
+export type HealthStatus = 'starting' | 'healthy' | 'degraded' | 'critical';
 
 export type FinancialStatus = 'PROFITABLE' | 'LOSING' | 'UNKNOWN';
 
@@ -32,8 +32,9 @@ export interface BotSummary {
   botName: string | null;
   stakeCurrency: string;
   openTrades: number;
-  profitAllAbs: number;
-  profitAllPct: number;
+  /** null when the profit endpoint could not be read — never silently zero. */
+  profitAllAbs: number | null;
+  profitAllPct: number | null;
   dailyProfitAbs: number | null;
   balanceTotal: number | null;
   dryRun: boolean | null;

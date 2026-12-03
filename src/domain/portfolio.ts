@@ -1,4 +1,4 @@
-﻿import type { BotSummary, FinancialStatus, Portfolio } from './types';
+import type { BotSummary, FinancialStatus, Portfolio } from './types';
 
 export interface PortfolioInput {
   bots: BotSummary[];
@@ -13,9 +13,10 @@ export interface PortfolioInput {
 export function buildPortfolio({ bots, currency, now = Date.now() }: PortfolioInput): Portfolio {
   const reachable = bots.filter((bot) => bot.health.reachable);
 
-  const totalProfitAbs = reachable.length
-    ? reachable.reduce((sum, bot) => sum + bot.profitAllAbs, 0)
-    : null;
+  const profits = reachable
+    .map((bot) => bot.profitAllAbs)
+    .filter((value): value is number => value !== null);
+  const totalProfitAbs = profits.length ? profits.reduce((a, b) => a + b, 0) : null;
 
   const balances = bots
     .map((bot) => bot.balanceTotal)
@@ -24,7 +25,7 @@ export function buildPortfolio({ bots, currency, now = Date.now() }: PortfolioIn
 
   const percentages = reachable
     .map((bot) => bot.profitAllPct)
-    .filter((value) => Number.isFinite(value));
+    .filter((value): value is number => value !== null && Number.isFinite(value));
   const totalProfitPct = percentages.length
     ? percentages.reduce((a, b) => a + b, 0) / percentages.length
     : totalProfitAbs !== null && balanceTotal !== null && balanceTotal > 0
