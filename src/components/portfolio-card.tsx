@@ -21,8 +21,10 @@ export function PortfolioCard({ portfolio }: { portfolio: Portfolio }) {
     <Card className="border-slate-700/60 bg-gradient-to-br from-panel to-slate-900">
       <p className="text-xs font-medium uppercase tracking-widest text-slate-500">Am I making money?</p>
       <div className="mt-2 flex items-end justify-between gap-3">
-        <p className={cn('text-3xl font-bold tracking-tight', statusTone)}>{statusLabel}</p>
-        <p className={cn('text-lg font-semibold', statusTone)}>{formatPercent(portfolio.totalProfitPct)}</p>
+        <p className={cn('text-3xl font-bold tracking-tight', statusTone)}>
+          {formatPercent(portfolio.totalProfitPct)}
+        </p>
+        <p className={cn('text-lg font-semibold', statusTone)}>{statusLabel}</p>
       </div>
 
       <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
